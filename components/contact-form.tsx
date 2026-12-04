@@ -3,7 +3,8 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { Send, CircleCheck } from "lucide-react";
-import { submitContact, type ContactState } from "@/lib/actions/contact";
+import { submitContact } from "@/lib/actions/contact";
+import type { ContactState } from "@/lib/contact-mail";
 
 const treatments = [
   "Implantologia a Carico Immediato (Denti in 24h)",
