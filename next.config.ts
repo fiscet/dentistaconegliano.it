@@ -127,6 +127,16 @@ const nextConfig: NextConfig = {
   // Scorciatoie comode per il cliente: /admin e /studio-admin portano allo
   // Studio Sanity. Redirect temporaneo (307): se cambia l'host dello Studio
   // basta aggiornare qui.
+  // Asset della landing (immagini e video di testimonianza): cache lunga.
+  // Se un file viene sostituito, cambiare anche il nome del file.
+  async headers() {
+    return [
+      {
+        source: "/landing/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/admin", destination: SANITY_STUDIO_URL, permanent: false },
